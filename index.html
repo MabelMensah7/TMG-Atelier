@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TMG Atelier | Designed by That Mabel Girl</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#c6a24d',
+            nude: '#faf7f2',
+            blackish: '#111111'
+          },
+          animation: {
+            fadeIn: 'fadeIn 1.2s ease-out'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: 0, transform: 'translateY(20px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    h1, h2 { font-family: 'Playfair Display', serif; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-nude text-blackish leading-relaxed pt-20">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md z-50 shadow-sm">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <span class="font-serif text-xl">TMG Atelier</span>
+    <div class="space-x-6 hidden md:block">
+      <a href="#about" class="hover:text-gold transition">About</a>
+      <a href="#services" class="hover:text-gold transition">Services</a>
+      <a href="#gallery" class="hover:text-gold transition">Gallery</a>
+      <a href="#order" class="hover:text-gold transition">Order</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="relative min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-nude to-white pt-16">
+
+  <!-- Decorative shapes -->
+  <div class="absolute -top-16 -left-16 w-56 h-56 bg-gold/10 rounded-full"></div>
+  <div class="absolute -bottom-20 -right-16 w-56 h-56 bg-gold/10 rounded-full"></div>
+
+  <!-- LOGO (FIXED – NO CROPPING) -->
+  <img 
+    src="Images/logo/TMG_LOGO.jpeg"
+    alt="TMG Atelier Logo"
+    class="w-full max-w-4xl max-h-[60vh] object-contain animate-fadeIn z-10"
+  />
+
+  <p class="mt-4 text-gray-600 tracking-widest z-10">
+    TMG Atelier · Designed by That Mabel Girl
+  </p>
+
+  <a href="#order"
+     class="mt-8 bg-blackish text-white px-10 py-4 rounded-full hover:bg-gold hover:text-blackish transition z-10">
+     Place an Order
+  </a>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="max-w-6xl mx-auto px-6 py-20 animate-fadeIn">
+  <h2 class="text-4xl text-center mb-6">About TMG Atelier</h2>
+  <div class="w-16 h-1 bg-gold mx-auto mb-6 rounded"></div>
+  <p class="max-w-3xl mx-auto text-center text-gray-700">
+    TMG Atelier is a fashion and millinery brand creating elegant,
+    handcrafted fascinators and bespoke feminine designs.
+    Each piece is made with intention, confidence, and timeless style.
+  </p>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" class="max-w-6xl mx-auto px-6 py-20 animate-fadeIn">
+  <h2 class="text-4xl text-center mb-6">What We Create</h2>
+  <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+      Fascinators for church, weddings & special events
+    </div>
+    <div class="bg-white p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+      Custom designs tailored to your outfit
+    </div>
+    <div class="bg-white p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+      A documented fashion & sewing journey
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" class="max-w-6xl mx-auto px-6 py-20 animate-fadeIn">
+  <h2 class="text-4xl text-center mb-6">Fascinator Gallery</h2>
+  <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 gallery">
+    <img src="Images/Gallery/Bridal.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
+    <img src="Images/Gallery/Fas 2.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
+    <img src="Images/Gallery/fas 3.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
+    <img src="Images/Gallery/fas 4.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
+  </div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<section id="order" class="max-w-4xl mx-auto px-6 py-20 animate-fadeIn">
+  <h2 class="text-4xl text-center mb-6">Place an Order</h2>
+  <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
+
+  <form id="orderForm" class="bg-white p-10 rounded-3xl shadow-xl max-w-xl mx-auto">
+    <input type="text" placeholder="Your full name" required class="w-full mb-4 p-4 rounded-xl border">
+    <input type="tel" placeholder="Phone number" required class="w-full mb-4 p-4 rounded-xl border">
+
+    <select class="w-full mb-4 p-4 rounded-xl border">
+      <option>Ready-made Fascinator</option>
+      <option>Custom Fascinator</option>
+    </select>
+
+    <textarea rows="4" placeholder="Describe your order (colour, event, date)"
+      class="w-full mb-6 p-4 rounded-xl border"></textarea>
+
+    <button class="w-full bg-blackish text-white py-4 rounded-full hover:bg-gold hover:text-blackish transition">
+      Send Order via WhatsApp
+    </button>
+  </form>
+
+  <div class="text-center mt-8">
+    <a href="https://instagram.com/tmgatelier" target="_blank"
+       class="bg-blackish text-white px-10 py-4 rounded-full hover:bg-gold hover:text-blackish transition">
+      View More on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="text-center py-10 text-gray-500 bg-white border-t">
+  © 2026 TMG Atelier · Handmade with intention · Ghana
+</footer>
+
+<!-- ================= IMAGE MODAL ================= -->
+<div id="imgModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
+  <img id="modalImg" class="max-w-[90%] max-h-[90%] rounded-2xl shadow-2xl">
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+  /* Gallery Modal */
+  const images = document.querySelectorAll('.gallery img');
+  const modal = document.getElementById('imgModal');
+  const modalImg = document.getElementById('modalImg');
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modalImg.src = img.src;
+    });
+  });
+
+  modal.addEventListener('click', () => {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  });
+
+  /* WhatsApp Order */
+  document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const inputs = this.querySelectorAll("input, select, textarea");
+    const message =
+`Hello TMG Atelier 👋🏽
+
+Name: ${inputs[0].value}
+Phone: ${inputs[1].value}
+Order Type: ${inputs[2].value}
+
+Details:
+${inputs[3].value}`;
+
+    window.open(
+      `https://wa.me/233551527620?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  });
+</script>
+
+</body>
+</html>
