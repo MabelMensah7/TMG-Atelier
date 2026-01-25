@@ -20,15 +20,6 @@
             gold: '#c6a24d',
             nude: '#faf7f2',
             blackish: '#111111'
-          },
-          animation: {
-            fadeIn: 'fadeIn 1.2s ease-out'
-          },
-          keyframes: {
-            fadeIn: {
-              '0%': { opacity: 0, transform: 'translateY(20px)' },
-              '100%': { opacity: 1, transform: 'translateY(0)' }
-            }
           }
         }
       }
@@ -42,33 +33,32 @@
   </style>
 </head>
 
-<body class="bg-nude text-blackish leading-relaxed pt-20">
+<body class="bg-nude text-blackish pt-20">
 
 <!-- ================= NAVBAR ================= -->
-<nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md z-50 shadow-sm">
+<nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md z-50 shadow">
   <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
     <span class="font-serif text-xl">TMG Atelier</span>
     <div class="space-x-6 hidden md:block">
-      <a href="#about" class="hover:text-gold transition">About</a>
-      <a href="#services" class="hover:text-gold transition">Services</a>
-      <a href="#gallery" class="hover:text-gold transition">Gallery</a>
-      <a href="#order" class="hover:text-gold transition">Order</a>
+      <a href="#about" class="hover:text-gold">About</a>
+      <a href="#services" class="hover:text-gold">Services</a>
+      <a href="#gallery" class="hover:text-gold">Gallery</a>
+      <a href="#order" class="hover:text-gold">Order</a>
     </div>
   </div>
 </nav>
 
 <!-- ================= HERO ================= -->
-<header class="relative min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-nude to-white pt-16">
+<header class="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-nude to-white relative">
 
-  <!-- Decorative shapes -->
-  <div class="absolute -top-16 -left-16 w-56 h-56 bg-gold/10 rounded-full"></div>
-  <div class="absolute -bottom-20 -right-16 w-56 h-56 bg-gold/10 rounded-full"></div>
+  <div class="absolute -top-20 -left-20 w-60 h-60 bg-gold/10 rounded-full"></div>
+  <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-gold/10 rounded-full"></div>
 
-  <!-- LOGO (FIXED – NO CROPPING) -->
-  <img 
+  <!-- LOGO FIXED -->
+  <img
     src="Images/logo/TMG_LOGO.jpeg"
     alt="TMG Atelier Logo"
-    class="w-full max-w-4xl max-h-[60vh] object-contain animate-fadeIn z-10"
+    class="w-full max-w-5xl max-h-[65vh] object-contain z-10"
   />
 
   <p class="mt-4 text-gray-600 tracking-widest z-10">
@@ -77,15 +67,15 @@
 
   <a href="#order"
      class="mt-8 bg-blackish text-white px-10 py-4 rounded-full hover:bg-gold hover:text-blackish transition z-10">
-     Place an Order
+    Place an Order
   </a>
 </header>
 
 <!-- ================= ABOUT ================= -->
-<section id="about" class="max-w-6xl mx-auto px-6 py-20 animate-fadeIn">
-  <h2 class="text-4xl text-center mb-6">About TMG Atelier</h2>
+<section id="about" class="max-w-6xl mx-auto px-6 py-20">
+  <h2 class="text-4xl text-center mb-4">About TMG Atelier</h2>
   <div class="w-16 h-1 bg-gold mx-auto mb-6 rounded"></div>
-  <p class="max-w-3xl mx-auto text-center text-gray-700">
+  <p class="text-center max-w-3xl mx-auto text-gray-700">
     TMG Atelier is a fashion and millinery brand creating elegant,
     handcrafted fascinators and bespoke feminine designs.
     Each piece is made with intention, confidence, and timeless style.
@@ -93,29 +83,29 @@
 </section>
 
 <!-- ================= SERVICES ================= -->
-<section id="services" class="max-w-6xl mx-auto px-6 py-20 animate-fadeIn">
+<section id="services" class="max-w-6xl mx-auto px-6 py-20">
   <h2 class="text-4xl text-center mb-6">What We Create</h2>
   <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-    <div class="bg-white p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white p-8 rounded-2xl shadow hover:-translate-y-2 transition">
       Fascinators for church, weddings & special events
     </div>
-    <div class="bg-white p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+    <div class="bg-white p-8 rounded-2xl shadow hover:-translate-y-2 transition">
       Custom designs tailored to your outfit
     </div>
-    <div class="bg-white p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition">
+    <div class="bg-white p-8 rounded-2xl shadow hover:-translate-y-2 transition">
       A documented fashion & sewing journey
     </div>
   </div>
 </section>
 
 <!-- ================= GALLERY ================= -->
-<section id="gallery" class="max-w-6xl mx-auto px-6 py-20 animate-fadeIn">
+<section id="gallery" class="max-w-6xl mx-auto px-6 py-20">
   <h2 class="text-4xl text-center mb-6">Fascinator Gallery</h2>
   <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 gallery">
+  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 gallery">
     <img src="Images/Gallery/all white bride fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
     <img src="Images/Gallery/white & gold fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
     <img src="Images/Gallery/white and purple fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
@@ -124,13 +114,14 @@
 </section>
 
 <!-- ================= ORDER ================= -->
-<section id="order" class="max-w-4xl mx-auto px-6 py-20 animate-fadeIn">
+<section id="order" class="max-w-4xl mx-auto px-6 py-20">
   <h2 class="text-4xl text-center mb-6">Place an Order</h2>
   <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
 
   <form id="orderForm" class="bg-white p-10 rounded-3xl shadow-xl max-w-xl mx-auto">
-    <input type="text" placeholder="Your full name" required class="w-full mb-4 p-4 rounded-xl border">
-    <input type="tel" placeholder="Phone number" required class="w-full mb-4 p-4 rounded-xl border">
+
+    <input type="text" placeholder="Full Name" required class="w-full mb-4 p-4 rounded-xl border">
+    <input type="tel" placeholder="Phone Number" required class="w-full mb-4 p-4 rounded-xl border">
 
     <select class="w-full mb-4 p-4 rounded-xl border">
       <option>Ready-made Fascinator</option>
@@ -144,13 +135,6 @@
       Send Order via WhatsApp
     </button>
   </form>
-
-  <div class="text-center mt-8">
-    <a href="https://instagram.com/tmgatelier" target="_blank"
-       class="bg-blackish text-white px-10 py-4 rounded-full hover:bg-gold hover:text-blackish transition">
-      View More on Instagram
-    </a>
-  </div>
 </section>
 
 <!-- ================= FOOTER ================= -->
@@ -160,7 +144,7 @@
 
 <!-- ================= IMAGE MODAL ================= -->
 <div id="imgModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
-  <img id="modalImg" class="max-w-[90%] max-h-[90%] rounded-2xl shadow-2xl">
+  <img id="modalImg" class="max-w-[90%] max-h-[90%] rounded-2xl">
 </div>
 
 <!-- ================= JAVASCRIPT ================= -->
@@ -171,37 +155,45 @@
   const modalImg = document.getElementById('modalImg');
 
   images.forEach(img => {
-    img.addEventListener('click', () => {
+    img.onclick = () => {
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       modalImg.src = img.src;
-    });
+    }
   });
 
-  modal.addEventListener('click', () => {
+  modal.onclick = () => {
     modal.classList.add('hidden');
     modal.classList.remove('flex');
-  });
+  };
 
-  /* WhatsApp Order */
+  /* WhatsApp Order Logic */
   document.getElementById("orderForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
     const inputs = this.querySelectorAll("input, select, textarea");
-    const message =
+    const orderRef = "TMG-" + Date.now();
+    const date = new Date().toLocaleDateString();
+
+    const message = 
 `Hello TMG Atelier 👋🏽
 
-Name: ${inputs[0].value}
-Phone: ${inputs[1].value}
-Order Type: ${inputs[2].value}
+🧾 Order Ref: ${orderRef}
+📅 Date: ${date}
 
-Details:
-${inputs[3].value}`;
+👤 Name: ${inputs[0].value}
+📞 Phone: ${inputs[1].value}
+🎀 Order Type: ${inputs[2].value}
 
-    window.open(
-      `https://wa.me/message/L6YDRBHPZVW5J1`,
-      "_blank"
-    );
+📝 Details:
+${inputs[3].value}
+
+Thank you 💛`;
+
+    const phoneNumber = "233551527620"; // REPLACE WITH YOUR NUMBER (NO +)
+    const encodedMessage = encodeURIComponent(message);
+
+    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
   });
 </script>
 
