@@ -432,12 +432,12 @@
 
 <script>
   /* ====== EDIT HERE: add new gallery photos by adding a line ====== */
- const PHOTOS = [
-  { file: "01 Burgundy fascinator.jpg",          title: "Burgundy" },
-  { file: "02 Ivory and gold fascinator.jpg",    title: "Ivory & Gold" },
-  { file: "03 White feather loop fascinator.jpg",title: "White Feather Loop" },
-  { file: "04 Pearl veil fascinator.jpg",        title: "Pearl Veil" }
-];
+  const PHOTOS = [
+    { file: "01 Burgundy fascinator.jpg",           title: "Burgundy" },
+    { file: "02 Ivory and gold fascinator.jpg",     title: "Ivory & Gold" },
+    { file: "03 White feather loop fascinator.jpg", title: "White Feather Loop" },
+    { file: "04 Pearl veil fascinator.jpg",         title: "Pearl Veil" }
+  ];
   /* ================================================================ */
 
   const WHATSAPP = "233551527620";
@@ -516,7 +516,21 @@
 ${f.get("details") || "-"}
 
 Thank you 💛`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+    /* Backup link, in case the phone or in-app browser doesn't open WhatsApp by itself */
+    let note = document.getElementById("waFallback");
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "waFallback";
+      note.className = "fine";
+      this.appendChild(note);
+    }
+    note.innerHTML = 'Opening WhatsApp… if nothing happens, <a href="' + url + '" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">tap here to send your order</a>.';
+
+    /* Same-tab navigation works in phones and in-app browsers (popups get blocked) */
+    window.location.href = url;
   });
 </script>
 </body>
