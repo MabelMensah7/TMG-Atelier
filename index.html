@@ -2,200 +2,522 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>TMG Atelier | Designed by That Mabel Girl</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMG Atelier | Handcrafted Fascinators & Bespoke Fashion · Ghana</title>
+  <meta name="description" content="TMG Atelier by That Mabel Girl: handcrafted fascinators and bespoke feminine designs for weddings, church and special occasions in Ghana." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:title" content="TMG Atelier | Designed by That Mabel Girl" />
+  <meta property="og:description" content="Handcrafted fascinators and bespoke designs, made with intention." />
+  <meta property="og:image" content="Images/logo/TMG_LOGO.jpeg" />
+  <link rel="icon" href="Images/logo/TMG_LOGO.jpeg" />
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold: '#c6a24d',
-            nude: '#faf7f2',
-            blackish: '#111111'
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    body { font-family: 'Poppins', sans-serif; }
-    h1, h2 { font-family: 'Playfair Display', serif; }
-    html { scroll-behavior: smooth; }
+    :root{
+      --bg:#0a0a0a;
+      --bg-2:#111010;
+      --card:#151413;
+      --line:rgba(212,175,55,.22);
+      --gold:#d4af37;
+      --gold-soft:#e8cf86;
+      --gold-deep:#b08a2e;
+      --text:#ece6d8;
+      --muted:#a39b88;
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      background:var(--bg);color:var(--text);
+      font-family:'Montserrat',system-ui,sans-serif;font-weight:300;line-height:1.7;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .gold-text{
+      background:linear-gradient(120deg,var(--gold-soft),var(--gold) 45%,var(--gold-deep));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+    /* ---------- NAV ---------- */
+    nav{
+      position:fixed;inset:0 0 auto 0;z-index:50;
+      background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .brand{font-family:'Cormorant Garamond',serif;font-size:1.55rem;letter-spacing:.08em;font-weight:600}
+    .brand span{font-weight:400;letter-spacing:.35em;font-size:.7rem;margin-left:.7rem;color:var(--muted);font-family:'Montserrat'}
+    .links{display:flex;gap:34px;align-items:center}
+    .links a{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+    .links a:hover{color:var(--gold)}
+    .btn-sm{border:1px solid var(--gold);color:var(--gold)!important;padding:9px 20px;border-radius:999px}
+    .btn-sm:hover{background:var(--gold);color:#0a0a0a!important}
+    .burger{display:none;background:none;border:0;color:var(--gold);font-size:1.6rem;cursor:pointer}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:96px 24px 60px;position:relative;overflow:hidden;
+      background:
+        radial-gradient(60% 50% at 50% 38%,rgba(212,175,55,.13),transparent 70%),
+        #000;
+    }
+    .hero::before,.hero::after{
+      content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+      border:1px solid var(--line);opacity:.55;
+    }
+    .hero::before{top:-260px;left:-200px}
+    .hero::after{bottom:-300px;right:-220px}
+    .hero-logo{
+      width:min(820px,94vw);max-height:60vh;object-fit:contain;
+      mix-blend-mode:lighten;position:relative;z-index:1;
+      animation:rise 1.2s ease both;
+    }
+    .eyebrow{
+      font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);
+      position:relative;z-index:1;margin-top:6px;
+    }
+    .hero h1{
+      font-family:'Cormorant Garamond',serif;font-weight:400;font-style:italic;
+      font-size:clamp(1.5rem,3.6vw,2.4rem);margin:14px 0 34px;position:relative;z-index:1;color:var(--text);
+    }
+    .cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1}
+    .btn{
+      display:inline-block;padding:15px 38px;border-radius:999px;font-size:.74rem;letter-spacing:.22em;
+      text-transform:uppercase;font-weight:500;cursor:pointer;border:1px solid var(--gold);
+      transition:all .3s ease;font-family:inherit;
+    }
+    .btn-gold{background:linear-gradient(120deg,var(--gold-soft),var(--gold) 50%,var(--gold-deep));color:#0a0a0a;border-color:transparent}
+    .btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(212,175,55,.28)}
+    .btn-line{color:var(--gold);background:transparent}
+    .btn-line:hover{background:rgba(212,175,55,.12)}
+
+    /* ---------- SECTIONS ---------- */
+    section{padding:110px 0;position:relative}
+    .sec-head{text-align:center;margin-bottom:62px}
+    .kicker{font-size:.68rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+    .sec-head h2{
+      font-family:'Cormorant Garamond',serif;font-weight:500;
+      font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.15;margin:12px 0 18px;
+    }
+    .rule{width:70px;height:1px;background:var(--gold);margin:0 auto;position:relative}
+    .rule::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
+      font-size:.55rem;color:var(--gold);background:var(--bg);padding:0 10px}
+    .alt{background:var(--bg-2)}
+    .alt .rule::after{background:var(--bg-2)}
+
+    /* ---------- ABOUT ---------- */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+    .about p{color:var(--muted);margin-bottom:18px;font-size:.98rem}
+    .about p.lead{font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--text);line-height:1.45;font-weight:400}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+    .stat{border-top:1px solid var(--line);padding-top:14px}
+    .stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:var(--gold)}
+    .stat span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .about-art{
+      aspect-ratio:1/1.05;border-radius:var(--radius);border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 70% 25%,rgba(212,175,55,.2),transparent 55%),
+        linear-gradient(160deg,#1a1814,#0d0c0b);
+      display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    }
+    .about-art::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:calc(var(--radius) - 8px)}
+    .about-art .quote{padding:46px;text-align:center;position:relative}
+    .about-art .quote i{display:block;font-size:4rem;line-height:.6;color:var(--gold);font-family:'Cormorant Garamond',serif}
+    .about-art .quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.7rem;line-height:1.4;color:var(--text);margin:10px 0 16px}
+    .about-art .quote small{letter-spacing:.3em;text-transform:uppercase;font-size:.66rem;color:var(--gold)}
+
+    /* ---------- SERVICES ---------- */
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:34px 26px;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden;
+    }
+    .card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+    .card .ic{
+      width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);
+      display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:22px;
+    }
+    .card h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.45rem;margin-bottom:10px}
+    .card p{font-size:.88rem;color:var(--muted)}
+    .tag{display:inline-block;margin-top:16px;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+
+    /* ---------- GALLERY ---------- */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .shot{
+      position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;
+      border:1px solid var(--line);cursor:zoom-in;background:var(--card);
+    }
+    .shot img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+    .shot:hover img{transform:scale(1.07)}
+    .shot figcaption{
+      position:absolute;inset:auto 0 0 0;padding:44px 20px 18px;
+      background:linear-gradient(transparent,rgba(0,0,0,.85));
+      font-family:'Cormorant Garamond',serif;font-size:1.2rem;
+      opacity:0;transform:translateY(10px);transition:all .4s;
+    }
+    .shot:hover figcaption,.shot:focus-visible figcaption{opacity:1;transform:none}
+    .shot.missing::before{
+      content:"Photo coming soon";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+      background:repeating-linear-gradient(135deg,#151413,#151413 12px,#1a1917 12px,#1a1917 24px);
+    }
+    .note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:34px}
+
+    /* ---------- PROCESS ---------- */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:s}
+    .step{text-align:center;padding:0 10px;position:relative}
+    .step::before{
+      counter-increment:s;content:counter(s,decimal-leading-zero);
+      font-family:'Cormorant Garamond',serif;font-size:3.2rem;color:transparent;
+      -webkit-text-stroke:1px var(--gold);display:block;line-height:1;margin-bottom:12px;
+    }
+    .step h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.35rem;margin-bottom:6px}
+    .step p{font-size:.86rem;color:var(--muted)}
+
+    /* ---------- ORDER ---------- */
+    .order-box{
+      max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+      border-radius:28px;padding:46px;box-shadow:0 30px 80px rgba(0,0,0,.5);
+    }
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{margin-bottom:18px}
+    label{display:block;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+    input,select,textarea{
+      width:100%;background:#0d0c0b;border:1px solid rgba(212,175,55,.25);border-radius:14px;
+      color:var(--text);padding:15px 16px;font:inherit;font-size:.92rem;transition:border-color .25s,box-shadow .25s;
+    }
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+    select option{background:#0d0c0b}
+    textarea{resize:vertical}
+    .order-box .btn{width:100%;margin-top:6px;text-align:center}
+    .fine{text-align:center;font-size:.78rem;color:var(--muted);margin-top:16px}
+
+    /* ---------- FOOTER ---------- */
+    footer{border-top:1px solid var(--line);padding:54px 0 34px;text-align:center;background:#070707}
+    footer .brand{font-size:1.9rem}
+    footer p{color:var(--muted);font-size:.78rem;letter-spacing:.18em;margin-top:10px}
+    footer .wa{display:inline-block;margin-top:22px}
+
+    /* ---------- LIGHTBOX ---------- */
+    .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+    .lb.open{display:flex}
+    .lb img{max-width:min(92vw,900px);max-height:84vh;border-radius:18px;border:1px solid var(--line)}
+    .lb button{position:absolute;background:none;border:1px solid var(--line);color:var(--gold);width:48px;height:48px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+    .lb button:hover{background:rgba(212,175,55,.15)}
+    .lb .x{top:20px;right:20px}.lb .pv{left:20px;top:50%}.lb .nx{right:20px;top:50%}
+    .lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold-soft)}
+
+    /* ---------- ANIMATION ---------- */
+    @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:980px){
+      .cards,.gallery{grid-template-columns:repeat(2,1fr)}
+      .steps{grid-template-columns:repeat(2,1fr);gap:40px 20px}
+      .about{grid-template-columns:1fr;gap:40px}
+      .about-art{aspect-ratio:16/10}
+    }
+    @media (max-width:760px){
+      .burger{display:block}
+      .links{
+        position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;
+        background:#0a0a0a;border-bottom:1px solid var(--line);
+        max-height:0;overflow:hidden;transition:max-height .4s ease;
+      }
+      .links.open{max-height:360px}
+      .links a{padding:18px 24px;width:100%;text-align:center;border-top:1px solid rgba(212,175,55,.1)}
+      .btn-sm{border:0;border-top:1px solid rgba(212,175,55,.1);border-radius:0}
+      section{padding:80px 0}
+      .row{grid-template-columns:1fr}
+      .order-box{padding:30px 22px}
+      .brand span{display:none}
+    }
+    @media (max-width:520px){
+      .cards,.gallery{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr 1fr}
+    }
   </style>
 </head>
 
-<body class="bg-nude text-blackish pt-20">
+<body>
 
-<!-- ================= NAVBAR ================= -->
-<nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md z-50 shadow">
-  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-    <span class="font-serif text-xl">TMG Atelier</span>
-    <div class="space-x-6 hidden md:block">
-      <a href="#about" class="hover:text-gold">About</a>
-      <a href="#services" class="hover:text-gold">Services</a>
-      <a href="#gallery" class="hover:text-gold">Gallery</a>
-      <a href="#order" class="hover:text-gold">Order</a>
+<!-- NAV -->
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="brand gold-text">TMG<span>ATELIER</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#services">Creations</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#process">Process</a>
+      <a href="#order" class="btn-sm">Order</a>
     </div>
   </div>
 </nav>
 
-<!-- ================= HERO ================= -->
-<header class="min-h-screen flex flex-col items-center justify-center text-center bg-gradient-to-br from-nude to-white relative">
-
-  <div class="absolute -top-20 -left-20 w-60 h-60 bg-gold/10 rounded-full"></div>
-  <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-gold/10 rounded-full"></div>
-
-  <!-- LOGO FIXED -->
-  <img
-    src="Images/logo/TMG_LOGO.jpeg"
-    alt="TMG Atelier Logo"
-    class="w-full max-w-5xl max-h-[65vh] object-contain z-10"
-  />
-
-  <p class="mt-4 text-gray-600 tracking-widest z-10">
-    TMG Atelier · Designed by That Mabel Girl
-  </p>
-
-  <a href="#order"
-     class="mt-8 bg-blackish text-white px-10 py-4 rounded-full hover:bg-gold hover:text-blackish transition z-10">
-    Place an Order
-  </a>
+<!-- HERO -->
+<header class="hero" id="top">
+  <img class="hero-logo" src="Images/logo/TMG_LOGO.jpeg" alt="TMG Atelier, designed by That Mabel Girl" />
+  <p class="eyebrow">Fascinators · Bespoke Fashion · Ghana</p>
+  <h1>Crowned in elegance, made by hand.</h1>
+  <div class="cta-row">
+    <a href="#order" class="btn btn-gold">Place an Order</a>
+    <a href="#gallery" class="btn btn-line">View the Gallery</a>
+  </div>
 </header>
 
-<!-- ================= ABOUT ================= -->
-<section id="about" class="max-w-6xl mx-auto px-6 py-20">
-  <h2 class="text-4xl text-center mb-4">About TMG Atelier</h2>
-  <div class="w-16 h-1 bg-gold mx-auto mb-6 rounded"></div>
-  <p class="text-center max-w-3xl mx-auto text-gray-700">
-    TMG Atelier is a fashion and millinery brand creating elegant,
-    handcrafted fascinators and bespoke feminine designs.
-    Each piece is made with intention, confidence, and timeless style.
-  </p>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<section id="services" class="max-w-6xl mx-auto px-6 py-20">
-  <h2 class="text-4xl text-center mb-6">What We Create</h2>
-  <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
-
-  <div class="grid md:grid-cols-3 gap-8">
-    <div class="bg-white p-8 rounded-2xl shadow hover:-translate-y-2 transition">
-      Fascinators for church, weddings & special events
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <p class="kicker">Our Story</p>
+      <div style="height:14px"></div>
+      <p class="lead">TMG Atelier is a fashion and millinery house creating elegant, handcrafted fascinators and bespoke feminine designs.</p>
+      <p>Every piece is made with intention, confidence and timeless style, designed to finish your outfit and turn heads at weddings, church services and every celebration worth dressing up for.</p>
+      <div class="stats">
+        <div class="stat"><b>100%</b><span>Handmade</span></div>
+        <div class="stat"><b>Custom</b><span>To your outfit</span></div>
+        <div class="stat"><b>Ghana</b><span>Made with love</span></div>
+      </div>
     </div>
-    <div class="bg-white p-8 rounded-2xl shadow hover:-translate-y-2 transition">
-      Custom designs tailored to your outfit
-    </div>
-    <div class="bg-white p-8 rounded-2xl shadow hover:-translate-y-2 transition">
-      A documented fashion & sewing journey
+    <div class="about-art reveal">
+      <div class="quote">
+        <i>“</i>
+        <p>A great outfit ends at the crown.</p>
+        <small>That Mabel Girl</small>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= GALLERY ================= -->
-<section id="gallery" class="max-w-6xl mx-auto px-6 py-20">
-  <h2 class="text-4xl text-center mb-6">Fascinator Gallery</h2>
-  <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
-
-  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 gallery">
-    <img src="Images/Gallery/all white bride fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
-    <img src="Images/Gallery/white & gold fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
-    <img src="Images/Gallery/white and purple fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
-    <img src="Images/Gallery/wine fascinator.jpeg" class="rounded-2xl h-72 w-full object-cover cursor-pointer hover:scale-105 transition">
+<!-- SERVICES -->
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">What We Create</p>
+      <h2>Pieces made to be <span class="gold-text">remembered</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ic">♕</div>
+        <h3>Ready-made Fascinators</h3>
+        <p>Elegant pieces for church, weddings and special events, ready to wear and ready to ship.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">✂</div>
+        <h3>Custom Designs</h3>
+        <p>Tell us your outfit, colour and event, and we craft a headpiece made to match it perfectly.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">❋</div>
+        <h3>Bridal & Occasion</h3>
+        <p>Soft, statement and signature looks for brides, bridesmaids, guests and mothers of the day.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">✦</div>
+        <h3>Fashion & Sewing</h3>
+        <p>Bespoke clothing from the TMG Atelier studio is on its way. Follow the journey.</p>
+        <span class="tag">Coming soon</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ================= ORDER ================= -->
-<section id="order" class="max-w-4xl mx-auto px-6 py-20">
-  <h2 class="text-4xl text-center mb-6">Place an Order</h2>
-  <div class="w-16 h-1 bg-gold mx-auto mb-10 rounded"></div>
-
-  <form id="orderForm" class="bg-white p-10 rounded-3xl shadow-xl max-w-xl mx-auto">
-
-    <input type="text" placeholder="Full Name" required class="w-full mb-4 p-4 rounded-xl border">
-    <input type="tel" placeholder="Phone Number" required class="w-full mb-4 p-4 rounded-xl border">
-
-    <select class="w-full mb-4 p-4 rounded-xl border">
-      <option>Ready-made Fascinator</option>
-      <option>Custom Fascinator</option>
-    </select>
-
-    <textarea rows="4" placeholder="Describe your order (colour, event, date)"
-      class="w-full mb-6 p-4 rounded-xl border"></textarea>
-
-    <button class="w-full bg-blackish text-white py-4 rounded-full hover:bg-gold hover:text-blackish transition">
-      Send Order via WhatsApp
-    </button>
-  </form>
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">The Collection</p>
+      <h2>Fascinator <span class="gold-text">Gallery</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+    <p class="note reveal">Tap any piece to view it larger. Love one? Order it or ask for your own colours.</p>
+  </div>
 </section>
 
-<!-- ================= FOOTER ================= -->
-<footer class="text-center py-10 text-gray-500 bg-white border-t">
-  © 2026 TMG Atelier · Handmade with intention · Ghana
+<!-- PROCESS -->
+<section id="process" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">How It Works</p>
+      <h2>From idea to <span class="gold-text">crown</span></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>Choose</h4><p>Pick a ready-made piece or describe the look you want.</p></div>
+      <div class="step reveal"><h4>Customise</h4><p>Share your colours, outfit and event date with us.</p></div>
+      <div class="step reveal"><h4>Handcraft</h4><p>Your piece is carefully made by hand in the atelier.</p></div>
+      <div class="step reveal"><h4>Receive</h4><p>Collect or arrange delivery and wear it with confidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Let’s Create</p>
+      <h2>Place an <span class="gold-text">Order</span></h2>
+      <div class="rule"></div>
+    </div>
+
+    <form id="orderForm" class="order-box reveal">
+      <div class="row">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="e.g. 024 000 0000" required />
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="type">Order type</label>
+          <select id="type" name="type">
+            <option>Ready-made Fascinator</option>
+            <option>Custom Fascinator</option>
+            <option>Bridal / Occasion Piece</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="date">Event date (if any)</label>
+          <input id="date" name="date" type="date" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="details">Your details</label>
+        <textarea id="details" name="details" rows="4" placeholder="Colours, outfit, event, any inspiration you have in mind"></textarea>
+      </div>
+      <button class="btn btn-gold" type="submit">Send Order via WhatsApp</button>
+      <p class="fine">You’ll be taken to WhatsApp with your order filled in. Just press send.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="brand gold-text">TMG Atelier</div>
+    <p>DESIGNED BY THAT MABEL GIRL · HANDMADE WITH INTENTION · GHANA</p>
+    <a class="btn btn-line wa" href="https://wa.me/233551527620" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <p style="margin-top:30px;letter-spacing:.1em">© 2026 TMG Atelier. All rights reserved.</p>
+  </div>
 </footer>
 
-<!-- ================= IMAGE MODAL ================= -->
-<div id="imgModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
-  <img id="modalImg" class="max-w-[90%] max-h-[90%] rounded-2xl">
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" aria-modal="true" role="dialog">
+  <button class="x" id="lbx" aria-label="Close">✕</button>
+  <button class="pv" id="lbp" aria-label="Previous">‹</button>
+  <img id="lbimg" alt="" />
+  <button class="nx" id="lbn" aria-label="Next">›</button>
+  <div class="cap" id="lbcap"></div>
 </div>
 
-<!-- ================= JAVASCRIPT ================= -->
 <script>
-  /* Gallery Modal */
-  const images = document.querySelectorAll('.gallery img');
-  const modal = document.getElementById('imgModal');
-  const modalImg = document.getElementById('modalImg');
+  /* ====== EDIT HERE: add new gallery photos by adding a line ====== */
+  const PHOTOS = [
+    { file: "all white bride fascinator.jpeg", title: "All-White Bridal" },
+    { file: "white & gold fascinator.jpeg",    title: "White & Gold" },
+    { file: "white and purple fascinator.jpeg",title: "White & Purple" },
+    { file: "wine fascinator.jpeg",            title: "Wine" }
+  ];
+  /* ================================================================ */
 
-  images.forEach(img => {
-    img.onclick = () => {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      modalImg.src = img.src;
-    }
+  const WHATSAPP = "233551527620";
+
+  /* Build gallery */
+  const grid = document.getElementById("gallery-grid");
+  PHOTOS.forEach((p, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "shot reveal";
+    fig.tabIndex = 0;
+    const img = document.createElement("img");
+    img.alt = p.title + " fascinator by TMG Atelier";
+    img.src = "Images/Gallery/" + encodeURIComponent(p.file);
+    img.onerror = () => { fig.classList.add("missing"); img.remove(); };
+    const cap = document.createElement("figcaption");
+    cap.textContent = p.title;
+    fig.append(img, cap);
+    fig.addEventListener("click", () => openLb(i));
+    fig.addEventListener("keydown", e => { if (e.key === "Enter") openLb(i); });
+    grid.appendChild(fig);
   });
 
-  modal.onclick = () => {
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  };
+  /* Lightbox */
+  const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg"), lbcap = document.getElementById("lbcap");
+  let cur = 0;
+  function show(i){
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    lbimg.src = "Images/Gallery/" + encodeURIComponent(PHOTOS[cur].file);
+    lbimg.alt = PHOTOS[cur].title;
+    lbcap.textContent = PHOTOS[cur].title;
+  }
+  function openLb(i){ show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+  document.getElementById("lbx").onclick = closeLb;
+  document.getElementById("lbp").onclick = e => { e.stopPropagation(); show(cur - 1); };
+  document.getElementById("lbn").onclick = e => { e.stopPropagation(); show(cur + 1); };
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
 
-  /* WhatsApp Order Logic */
-  document.getElementById("orderForm").addEventListener("submit", function(e) {
+  /* Mobile menu */
+  const burger = document.getElementById("burger"), links = document.getElementById("links");
+  burger.onclick = () => links.classList.toggle("open");
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  const watch = () => document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+  watch();
+
+  /* WhatsApp order */
+  document.getElementById("orderForm").addEventListener("submit", function(e){
     e.preventDefault();
-
-    const inputs = this.querySelectorAll("input, select, textarea");
-    const orderRef = "TMG-" + Date.now();
-    const date = new Date().toLocaleDateString();
-
-    const message = 
+    const f = new FormData(this);
+    const ref = "TMG-" + Date.now().toString().slice(-6);
+    const today = new Date().toLocaleDateString("en-GB");
+    const eventDate = f.get("date") ? new Date(f.get("date")).toLocaleDateString("en-GB") : "Not specified";
+    const msg =
 `Hello TMG Atelier 👋🏽
 
-🧾 Order Ref: ${orderRef}
-📅 Date: ${date}
+🧾 Order Ref: ${ref}
+📅 Date: ${today}
 
-👤 Name: ${inputs[0].value}
-📞 Phone: ${inputs[1].value}
-🎀 Order Type: ${inputs[2].value}
+👤 Name: ${f.get("name")}
+📞 Phone: ${f.get("phone")}
+🎀 Order Type: ${f.get("type")}
+🗓️ Event Date: ${eventDate}
 
 📝 Details:
-${inputs[3].value}
+${f.get("details") || "-"}
 
 Thank you 💛`;
-
-    const phoneNumber = "233551527620"; // REPLACE WITH YOUR NUMBER (NO +)
-    const encodedMessage = encodeURIComponent(message);
-
-    window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
   });
 </script>
-
 </body>
 </html>
